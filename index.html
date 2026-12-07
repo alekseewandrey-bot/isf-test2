@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Какой ты строитель будущего? — ИСФ ТвГТУ</title>
+<style>
+  :root {
+    --primary: #e6332a;
+    --primary-dark: #c4231b;
+    --primary-light: #fef2f2;
+    --primary-border: #fecaca;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 40px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  .logo-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .logo-bar img {
+    max-height: 68px;
+    width: auto;
+    display: block;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    transition: all 0.25s ease;
+  }
+
+  @media (min-width: 600px) {
+    .card {
+      padding: 36px 40px;
+    }
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    color: #0f172a;
+    text-align: center;
+  }
+
+  @media (min-width: 600px) {
+    h1 {
+      font-size: 32px;
+    }
+  }
+
+  .intro-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #334155;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 15.5px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .profiles-preview {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  @media (min-width: 540px) {
+    .profiles-preview {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .profile-chip {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #7f1d1d;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .profile-chip strong {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(230, 51, 42, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 12px 20px;
+  }
+
+  .btn-secondary:hover {
+    background: #e2e8f0;
+  }
+
+  /* Quiz Screen */
+  .progress-wrap {
+    margin-bottom: 24px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .question-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+    line-height: 1.35;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover {
+    border-color: #fca5a5;
+    background: #fffafa;
+  }
+
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: #7f1d1d;
+    font-weight: 500;
+  }
+
+  .option-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn.selected .option-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+
+  .option-btn.selected .option-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+
+  .nav-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-back {
+    width: auto;
+    padding: 14px 18px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  .btn-back:hover {
+    background: #e2e8f0;
+  }
+
+  /* Result Screen */
+  .result-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .result-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+
+  .result-desc {
+    font-size: 16px;
+    color: #334155;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .tie-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .volunteer-box {
+    background: var(--primary-light);
+    border: 1px dashed var(--primary);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: #7f1d1d;
+    margin-bottom: 24px;
+  }
+
+  .scores-section {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-bottom: 24px;
+  }
+
+  .scores-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .score-row {
+    margin-bottom: 11px;
+  }
+
+  .score-row-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+    color: #334155;
+  }
+
+  .score-row-header span:last-child {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .score-bar-bg {
+    width: 100%;
+    height: 7px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  .score-bar-fill.top {
+    background: var(--primary);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo-bar">
+    <img src="https://new.tstu.tver.ru/local/templates/tstu/img/main.png" alt="Тверской политех" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%2268%22 viewBox=%220 0 220 68%22><rect x=%2210%22 y=%224%22 width=%2276%22 height=%2211%22 fill=%22%23e6332a%22/><rect x=%22102%22 y=%224%22 width=%2216%22 height=%2232%22 fill=%22%23e6332a%22/><rect x=%22134%22 y=%224%22 width=%2276%22 height=%2211%22 fill=%22%23e6332a%22/><text x=%22110%22 y=%2253%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22700%22 fill=%22%231e293b%22 text-anchor=%22middle%22>тверской политех</text></svg>';">
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="card">
+    <h1>Какой ты строитель будущего?</h1>
+    <div class="intro-box">
+      Строительство — это сфера на стыке инженерии, технологий и управления, где создается вся физическая среда вокруг нас: от жилых домов и школ до мостов, дорог и промышленных комплексов. Для абитуриентов направление 08.03.01 «Строительство» открывает путь к профессиям, результаты труда которых буквально можно потрогать руками и увидеть спустя десятилетия.
+    </div>
+    <p class="subtitle">
+      Ответь на несколько вопросов и узнай, какое направление Инженерно-строительного факультета ТвГТУ подходит именно тебе.
+    </p>
+
+    <div class="profiles-preview">
+      <div class="profile-chip"><strong>ПГС</strong><span>Промышленное и гражданское строительство</span></div>
+      <div class="profile-chip"><strong>ГСХ</strong><span>Городское строительство и хозяйство</span></div>
+      <div class="profile-chip"><strong>АКПЗ</strong><span>Архитектурно-конструктивное проектирование зданий</span></div>
+      <div class="profile-chip"><strong>АДА</strong><span>Автомобильные дороги и аэродромы</span></div>
+      <div class="profile-chip"><strong>ПСК</strong><span>Производство строительных материалов, изделий и конструкций</span></div>
+      <div class="profile-chip"><strong>УЖЦ</strong><span>Управление жизненным циклом объектов недвижимости</span></div>
+    </div>
+
+    <button class="btn btn-primary" onclick="startQuiz()">Начать тест →</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span id="question-counter">Вопрос 1 из 11</span>
+        <span id="progress-percent">9%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <div id="question-text" class="question-title"></div>
+    <div id="options-container" class="options-list"></div>
+
+    <div class="nav-row">
+      <button id="prev-btn" class="btn btn-back hidden" onclick="prevQuestion()">← Назад</button>
+      <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" disabled>Далее →</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="card hidden">
+    <div class="result-badge">Твой профиль подготовки</div>
+    <div id="result-title" class="result-title"></div>
+    <div id="result-desc" class="result-desc"></div>
+
+    <div id="tie-notice" class="tie-note hidden"></div>
+
+    <div class="volunteer-box">
+      <strong>Что дальше?</strong> Покажи этот экран волонтёру или представителю кафедры на Дне открытых дверей ИСФ ТвГТУ, чтобы узнать подробнее о поступлении и практике по этому профилю!
+    </div>
+
+    <div class="scores-section">
+      <div class="scores-title">Совпадение по всем направлениям</div>
+      <div id="scores-bars"></div>
+    </div>
+
+    <button class="btn btn-secondary" onclick="restartQuiz()">Пройти тест заново</button>
+  </div>
+</div>
+
+<script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyusyFw6KbtdrQwkpJCW3co3LZE-FmjjWpxhIEm_gpJ-t7G3D-lvr8-1RqnJyZuQiFO/exec";
+
+  const profiles = {
+    pgs: {
+      code: "ПГС",
+      name: "Промышленное и гражданское строительство (ПГС)",
+      desc: "Ты — главный инженер и сердце любой стройки. Тебе под силу возвести как современный жилой квартал, так и гигантский завод, мост или стадион."
+    },
+    gsh: {
+      code: "ГСХ",
+      name: "Городское строительство и хозяйство (ГСХ)",
+      desc: "Ты — архитектор городской жизни. Ты отвечаешь за то, чтобы города развивались, дворы и парки были уютными, а инженерные сети работали как часы."
+    },
+    akpz: {
+      code: "АКПЗ",
+      name: "Архитектурно-конструктивное проектирование зданий (АКПЗ)",
+      desc: "Ты соединяешь творчество и точную инженерию. Ты умеешь не просто придумать выразительное здание, но и сделать его конструктивно надёжным."
+    },
+    ada: {
+      code: "АДА",
+      name: "Автомобильные дороги и аэродромы (АДА)",
+      desc: "Ты — создатель транспортных артерий. Твоя стихия — скоростные магистрали, развязки и аэродромные комплексы, которые связывают регионы и страны."
+    },
+    psk: {
+      code: "ПСК",
+      name: "Производство строительных материалов, изделий и конструкций (ПСК)",
+      desc: "Ты — инженер-изобретатель и технолог. От твоих рецептур, лабораторий и заводов зависит прочность, долговечность и экологичность всех строек."
+    },
+    uzhc: {
+      code: "УЖЦ",
+      name: "Управление жизненным циклом объектов недвижимости (УЖЦ)",
+      desc: "Ты — эксперт по земле и точным измерениям, мониторингу объектов недвижимости. Ты работаешь с недвижимостью на стыке инженерии и права. Ты обеспечиваешь надёжность, функциональность и оптимизацию затрат объекта на всех этапах его существования."
+    }
+  };
+
+  const questions = [
+    {
+      q: "Какая роль в большом проекте тебе ближе всего?",
+      options: [
+        { profile: "pgs", text: "Руководить возведением здания с нуля: от котлована до крыши." },
+        { profile: "gsh", text: "Продумывать, как сделать город удобным: от парков и дворов до инженерных сетей и ЖКХ." },
+        { profile: "akpz", text: "Искать баланс между смелым внешним видом здания и его прочностью и жесткостью." },
+        { profile: "ada", text: "Прокладывать маршруты там, где раньше было бездорожье, соединяя города и страны." },
+        { profile: "psk", text: "Изобретать и испытывать новые сверхпрочные, лёгкие и экологичные материалы." },
+        { profile: "uzhc", text: "Работать с картами, границами и правами на объекты недвижимости." }
+      ]
+    },
+    {
+      q: "Что тебя больше всего впечатляет на современной стройке или в городе?",
+      options: [
+        { profile: "pgs", text: "Небоскрёбы, гигантские стадионы и сложные промышленные комплексы." },
+        { profile: "gsh", text: "Уютные благоустроенные набережные, реновация районов и «умная» городская среда." },
+        { profile: "akpz", text: "Необычная геометрия фасадов, светопрозрачные купола и гармония формы и конструкции." },
+        { profile: "ada", text: "Скоростные магистрали, многоуровневые развязки и взлётно-посадочные полосы." },
+        { profile: "psk", text: "Самовосстанавливающийся бетон, 3D-печать стен и композитные материалы нового поколения." },
+        { profile: "uzhc", text: "Лазерное сканирование местности, геодезические дроны и цифровые карты регионов." }
+      ]
+    },
+    {
+      q: "Какой урок или занятие кажется тебе самым интересным?",
+      options: [
+        { profile: "pgs", text: "Физика и расчёт конструкций: понимать, почему здание выдерживает любые нагрузки." },
+        { profile: "gsh", text: "Урбанистика и экология: разбираться, как устроен живой городской организм." },
+        { profile: "akpz", text: "Черчение, 3D-моделирование и композиция: превращать идею в точный чертёж." },
+        { profile: "ada", text: "География и транспортная логистика: проектировать пути для движения транспорта и самолетов." },
+        { profile: "psk", text: "Химия и лаборатория: смешивать компоненты, проверять образцы на прочность и морозостойкость." },
+        { profile: "uzhc", text: "Работа с высокоточными приборами на местности, спутниковая навигация и земельное право." }
+      ]
+    },
+    {
+      q: "Какую задачу ты бы взял на себя при подготовке к форс-мажору?",
+      options: [
+        { profile: "pgs", text: "Пересчитать нагрузки и усилить несущий каркас, если изменились условия стройки." },
+        { profile: "gsh", text: "Быстро перестроить работу коммунальных систем, транспорта и благоустройства района." },
+        { profile: "akpz", text: "Изменить планировку и конструктивную схему, сохранив красоту и функциональность объекта." },
+        { profile: "ada", text: "Спроектировать объездной путь или укрепить полотно в сложном климате и рельефе." },
+        { profile: "psk", text: "Подобрать специальный состав смеси, который не треснет в экстремальный мороз или жару." },
+        { profile: "uzhc", text: "Провести контрольную съёмку участка, уточнить границы и проверить юридическую чистоту земли." }
+      ]
+    },
+    {
+      q: "Каким результатом своей работы ты будешь гордиться через 10 лет?",
+      options: [
+        { profile: "pgs", text: "«Этот завод и этот жилой комплекс построил я»." },
+        { profile: "gsh", text: "«В этом районе стало по-настоящему комфортно и безопасно жить людям»." },
+        { profile: "akpz", text: "«Это здание стало визитной карточкой города — красивой и продуманной до мелочей»." },
+        { profile: "ada", text: "«По этой трассе и с этого аэродрома каждый день отправляются тысячи людей»." },
+        { profile: "psk", text: "«Из материалов, созданных по моим технологиям, строят по всей стране»." },
+        { profile: "uzhc", text: "«Без моих замеров, карт и расчётов эта стройка вообще бы не началась»." }
+      ]
+    },
+    {
+      q: "Что бы ты снял для научпоп-блога о строительстве?",
+      options: [
+        { profile: "pgs", text: "Таймлапс, как за год на пустыре вырастает 40-этажная башня." },
+        { profile: "gsh", text: "Разбор, как старую промзону превратили в модный парк с «умным» освещением." },
+        { profile: "akpz", text: "Историю о том, как инженеры и архитекторы согнули бетон и стекло в невероятную форму." },
+        { profile: "ada", text: "Репортаж со строительства трассы через горы, болота или вечную мерзлоту." },
+        { profile: "psk", text: "Краш-тест из лаборатории: как на гидравлическом прессе ломают сверхпрочный бетон." },
+        { profile: "uzhc", text: "Создание 3D-карты целого города с точностью до сантиметра." }
+      ]
+    },
+    {
+      q: "Какую суперсилу ты бы выбрал для работы?",
+      options: [
+        { profile: "pgs", text: "Видеть насквозь весь каркас здания и сразу понимать, как его лучше собрать." },
+        { profile: "gsh", text: "Чувствовать пульс города: знать, где не хватает сквера, парковки или новой трубы." },
+        { profile: "akpz", text: "Мгновенно превращать любую идею в голове в идеальный 3D-чертёж и макет." },
+        { profile: "ada", text: "Управлять рельефом и прокладывать идеальный путь сквозь любые преграды." },
+        { profile: "psk", text: "Менять свойства вещества с помощью добавок, создавая материалы будущего." },
+        { profile: "uzhc", text: "Определять точные координаты, площадь и историю любого участка земли одним взглядом." }
+      ]
+    },
+    {
+      q: "Как ты представляешь свой идеальный рабочий день?",
+      options: [
+        { profile: "pgs", text: "Утром — планёрка на большой стройплощадке, днём — контроль монтажа конструкций и приёмка этажа." },
+        { profile: "gsh", text: "Встречи с жителями и мэрией, анализ карты района и запуск проекта по обновлению городской среды." },
+        { profile: "akpz", text: "Работа за мощным компьютером в проектной студии: создание концепции, узлов и чертежей будущего объекта." },
+        { profile: "ada", text: "Выезд на трассу или аэродром, контроль укладки покрытия и проектирование транспортных развязок." },
+        { profile: "psk", text: "Эксперименты в современной лаборатории и запуск новой технологической линии производства стеновых панелей на заводе." },
+        { profile: "uzhc", text: "Работа с цифровыми картами и реестрами недвижимости, продажей недвижимости." }
+      ]
+    },
+    {
+      q: "Если бы ты запускал свой технологичный стартап в строительстве, что бы это было?",
+      options: [
+        { profile: "pgs", text: "Сервис по сборке многоэтажных домов из готовых модулей за пару недель." },
+        { profile: "gsh", text: "Приложение, которое в реальном времени управляет светофорами, освещением и ЖКХ района." },
+        { profile: "akpz", text: "ИИ-помощник, который за секунды превращает набросок здания в готовую 3D-модель с расчётом каркаса." },
+        { profile: "ada", text: "Умное дорожное покрытие, которое само тает лёд зимой и подзаряжает электромобили на ходу." },
+        { profile: "psk", text: "Производство сверхлёгких композитных блоков из переработанного пластика и промышленных отходов." },
+        { profile: "uzhc", text: "Платформа с 3D-двойниками всех земельных участков и зданий страны для мгновенной проверки и сделок." }
+      ]
+    },
+    {
+      q: "На какую экскурсию или стажировку ты бы поехал в первую очередь?",
+      options: [
+        { profile: "pgs", text: "На стройплощадку нового небоскрёба или крупного завода — подняться на верхний этаж на строительном подъёмнике." },
+        { profile: "gsh", text: "В центр управления мегаполисом — посмотреть, как регулируют потоки людей, воды, тепла и транспорта." },
+        { profile: "akpz", text: "В известное архитектурно-проектное бюро — увидеть, как рождаются концепции знаковых зданий." },
+        { profile: "ada", text: "На строительство скоростной автомагистрали или реконструкцию взлётной полосы крупного аэропорта." },
+        { profile: "psk", text: "В закрытую научную лабораторию, где тестируют бетон для космодромов и арктических станций." },
+        { profile: "uzhc", text: "В экспедицию с лазерными сканерами и беспилотниками, чтобы оцифровать сложный рельеф." }
+      ]
+    },
+    {
+      q: "Какая фраза точнее всего описывает твой подход к делу?",
+      options: [
+        { profile: "pgs", text: "«Люблю, когда виден масштабный результат: было пустое место — выросло здание»." },
+        { profile: "gsh", text: "«Важно, чтобы вокруг всё было устроено логично, удобно и для людей»." },
+        { profile: "akpz", text: "«Красота и надёжность должны работать вместе — одно без другого не имеет смысла»." },
+        { profile: "ada", text: "«Движение — это жизнь: хорошие дороги и связь решают всё»." },
+        { profile: "psk", text: "«Всё начинается с основы: из чего сделано, так и будет служить»." },
+        { profile: "uzhc", text: "«Семь раз отмерь и проверь по карте — точность решает любую задачу»." }
+      ]
+    }
+  ];
+
+  let currentIdx = 0;
+  let userAnswers = [];
+  let shuffledQuestions = [];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startQuiz() {
+    currentIdx = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    shuffledQuestions = questions.map(item => ({
+      q: item.q,
+      options: shuffleArray(item.options)
+    }));
+
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const total = shuffledQuestions.length;
+    const item = shuffledQuestions[currentIdx];
+
+    document.getElementById("question-counter").textContent = `Вопрос ${currentIdx + 1} из ${total}`;
+    const pct = Math.round(((currentIdx + 1) / total) * 100);
+    document.getElementById("progress-percent").textContent = `${pct}%`;
+    document.getElementById("progress-fill").style.width = `${pct}%`;
+
+    document.getElementById("question-text").textContent = `${currentIdx + 1}. ${item.q}`;
+
+    const container = document.getElementById("options-container");
+    container.innerHTML = "";
+
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn" + (userAnswers[currentIdx] === idx ? " selected" : "");
+      btn.innerHTML = `<span class="option-radio"></span><span>${opt.text}</span>`;
+      btn.onclick = () => selectOption(idx);
+      container.appendChild(btn);
+    });
+
+    const prevBtn = document.getElementById("prev-btn");
+    if (currentIdx > 0) {
+      prevBtn.classList.remove("hidden");
+    } else {
+      prevBtn.classList.add("hidden");
+    }
+
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.disabled = userAnswers[currentIdx] === null;
+    nextBtn.textContent = currentIdx === total - 1 ? "Узнать результат →" : "Далее →";
+  }
+
+  function selectOption(optIdx) {
+    userAnswers[currentIdx] = optIdx;
+    renderQuestion();
+  }
+
+  function prevQuestion() {
+    if (currentIdx > 0) {
+      currentIdx--;
+      renderQuestion();
+    }
+  }
+
+  function nextQuestion() {
+    if (userAnswers[currentIdx] === null) return;
+    if (currentIdx < shuffledQuestions.length - 1) {
+      currentIdx++;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function sendStats(winnerCode, isTie, scores) {
+    if (!GOOGLE_SCRIPT_URL) return;
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        winner: winnerCode,
+        isTie: isTie,
+        scores: scores
+      })
+    }).catch(() => {});
+  }
+
+  function showResult() {
+    const scores = { pgs: 0, gsh: 0, akpz: 0, ada: 0, psk: 0, uzhc: 0 };
+
+    shuffledQuestions.forEach((qItem, qIdx) => {
+      const chosenIdx = userAnswers[qIdx];
+      if (chosenIdx !== null) {
+        const profKey = qItem.options[chosenIdx].profile;
+        scores[profKey]++;
+      }
+    });
+
+    const sortedKeys = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+    const topKey = sortedKeys[0];
+    const topScore = scores[topKey];
+    const tiedKeys = sortedKeys.filter(k => scores[k] === topScore);
+    const isTie = tiedKeys.length > 1;
+
+    const winner = profiles[topKey];
+
+    sendStats(winner.code, isTie, scores);
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+
+    document.getElementById("result-title").textContent = winner.name;
+    document.getElementById("result-desc").textContent = winner.desc;
+
+    const tieNotice = document.getElementById("tie-notice");
+    if (isTie) {
+      const names = tiedKeys.map(k => profiles[k].name).join(" и ");
+      tieNotice.innerHTML = `<strong>У тебя равное количество баллов!</strong> Тебе одинаково близки направления: ${names}. Обязательно загляни на стенды обоих профилей!`;
+      tieNotice.classList.remove("hidden");
+    } else {
+      tieNotice.classList.add("hidden");
+    }
+
+    const total = shuffledQuestions.length;
+    const barsContainer = document.getElementById("scores-bars");
+    barsContainer.innerHTML = "";
+
+    sortedKeys.forEach(key => {
+      const p = profiles[key];
+      const val = scores[key];
+      const pct = Math.round((val / total) * 100);
+      const isTop = val === topScore && val > 0;
+
+      const row = document.createElement("div");
+      row.className = "score-row";
+      row.innerHTML = `
+        <div class="score-row-header">
+          <span>${p.name}</span>
+          <span>${val} из ${total}</span>
+        </div>
+        <div class="score-bar-bg">
+          <div class="score-bar-fill ${isTop ? 'top' : ''}" style="width: ${pct}%"></div>
+        </div>
+      `;
+      barsContainer.appendChild(row);
+    });
+  }
+
+  function restartQuiz() {
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("start-screen").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
